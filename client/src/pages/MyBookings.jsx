@@ -16,33 +16,33 @@ const MyBookings = () => {
   useEffect(() => {
     const fetchMyBookings = async () => {
       if (!user) {
-        console.log('❌ No user found');
+        console.log('No user found');
         setLoading(false);
         return;
       }
       try {
-        console.log('🔄 Fetching user bookings...');
+        console.log('Fetching user bookings...');
         const { data } = await axios.get('/api/bookings/user')
         
-        console.log('📦 Full Response:', data);
+        console.log('Full Response:', data);
         
         if (data.success) {
           const cars = data.carBookings || [];
           const bikes = data.bikeBookings || [];
           
-          console.log('✅ Setting Car Bookings:', cars.length, 'items');
-          console.log('✅ Setting Bike Bookings:', bikes.length, 'items');
+          console.log('Setting Car Bookings:', cars.length, 'items');
+          console.log('Setting Bike Bookings:', bikes.length, 'items');
           
           setCarBookings(cars);
           setBikeBookings(bikes);
         } else {
-          console.error('❌ API returned success: false', data.message);
+          console.error('API returned success: false', data.message);
           setError(data.message);
           toast.error(data.message)
         }
       } catch (error) {
-        console.error('❌ Fetch Error:', error);
-        console.error('❌ Error Response:', error.response?.data);
+        console.error('Fetch Error:', error);
+        console.error('Error Response:', error.response?.data);
         setError(error.message);
         toast.error(error.response?.data?.message || error.message)
       } finally {
@@ -54,12 +54,12 @@ const MyBookings = () => {
   }, [user, axios])
 
   const renderBooking = (booking, index, type) => {
-    console.log(`🎨 Rendering ${type} booking #${index}:`, booking);
+    console.log(`Rendering ${type} booking #${index}:`, booking);
     
     const vehicle = type === 'car' ? booking.car : booking.bike;
     
     if (!vehicle) {
-      console.warn(`⚠️ Missing ${type} data for booking:`, booking);
+      console.warn(`Missing ${type} data for booking:`, booking);
       return (
         <div key={booking._id} className='p-6 border border-red-500 rounded-lg mt-5'>
           <p className='text-red-500'>Error: Vehicle data missing for this booking</p>
@@ -92,7 +92,7 @@ const MyBookings = () => {
             {vehicle.year} • {vehicle.category} • {vehicle.location}
           </p>
           <p className='text-xs text-gray-400 mt-1'>
-            {type === 'car' ? '🚗 Car' : '🏍️ Bike'}
+            {type === 'car' ? 'Car' : 'Bike'}
           </p>
         </div>
 
@@ -149,7 +149,7 @@ const MyBookings = () => {
 
   const totalBookings = carBookings.length + bikeBookings.length;
 
-  console.log('🎯 Current State:', {
+  console.log('Current State:', {
     loading,
     error,
     carBookings: carBookings.length,
@@ -230,7 +230,7 @@ const MyBookings = () => {
                     : "bg-gray-100 text-gray-600"
                 }`}
               >
-                🚗 Car Bookings ({carBookings.length})
+                Car Bookings ({carBookings.length})
               </button>
               <button
                 onClick={() => setActiveTab("bikes")}
@@ -240,7 +240,7 @@ const MyBookings = () => {
                     : "bg-gray-100 text-gray-600"
                 }`}
               >
-                🏍️ Bike Bookings ({bikeBookings.length})
+                Bike Bookings ({bikeBookings.length})
               </button>
             </div>
 
